@@ -1,10 +1,14 @@
 package com.ergotech.grapheditor.model.impl;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.beans.IntrospectionException;
 import java.beans.PropertyDescriptor;
 import java.beans.SimpleBeanInfo;
 
 public class GConnectorBeanInfo extends SimpleBeanInfo {
+    private static final Logger LOGGER = LoggerFactory.getLogger(GConnectorBeanInfo.class);
 
     private final static Class<GConnectorPortImpl> beanClass = GConnectorPortImpl.class;
 
@@ -24,7 +28,7 @@ public class GConnectorBeanInfo extends SimpleBeanInfo {
                 id, type, parent, connections, x, y, connectionDetachedOnDrag
             };
         } catch (IntrospectionException e) {
-            e.printStackTrace();
+            LOGGER.error("Could not describe the properties of {}", beanClass.getName(), e);
             return null;
         }
     }

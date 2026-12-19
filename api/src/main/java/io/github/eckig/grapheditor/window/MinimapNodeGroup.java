@@ -3,6 +3,9 @@
  */
 package io.github.eckig.grapheditor.window;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -48,6 +51,7 @@ import javafx.scene.paint.Color;
  * </p>
  */
 class MinimapNodeGroup extends Parent {
+  private static final Logger LOGGER = LoggerFactory.getLogger(MinimapNodeGroup.class);
 
   private static final PseudoClass PSEUDO_CLASS_SELECTED = PseudoClass.getPseudoClass("selected"); //$NON-NLS-1$
 
@@ -358,7 +362,8 @@ public void drawOnFXThread() {
           resizeRelocate(entry.getKey(), entry.getValue(), minimapRenderer);
         }
       } catch (Exception e) {
-        e.printStackTrace(); // don't allow minimap to crash the app if something goes wrong with the skin lookup or drawing.
+        // A failure drawing the minimap must not stop the editor.
+        LOGGER.warn("Could not lay out the minimap", e);
       }
     }
   }

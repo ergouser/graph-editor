@@ -67,7 +67,6 @@ public class SetPropertyCommand<V> extends AbstractCommand {
       return new SetPropertyCommand<>(property, newValue);
 
     } catch (NoSuchMethodException e) {
-      e.printStackTrace();
       throw new RuntimeException("Failed to create SetPropertyCommand: unable to access JavaBean property", e);
     }
   }
@@ -103,7 +102,6 @@ public class SetPropertyCommand<V> extends AbstractCommand {
       return new SetPropertyCommand<>(property, newValue, object, propertyChangeListener, pBinder, vetoableChangeListener, vBinder);
 
     } catch (NoSuchMethodException e) {
-      e.printStackTrace();
       throw new RuntimeException("Failed to create SetPropertyCommand: unable to access JavaBean property", e);
     }
   }

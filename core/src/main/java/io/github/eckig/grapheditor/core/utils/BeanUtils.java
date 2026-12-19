@@ -1,5 +1,8 @@
 package io.github.eckig.grapheditor.core.utils;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.beans.BeanInfo;
 import java.beans.IntrospectionException;
 import java.beans.Introspector;
@@ -10,6 +13,7 @@ import java.lang.reflect.Method;
  * Utility methods for copying JavaBean properties between objects.
  */
 public class BeanUtils {
+  private static final Logger LOGGER = LoggerFactory.getLogger(BeanUtils.class);
 
   /**
    * Creates a new instance of the same class as the original and copies all
@@ -37,7 +41,7 @@ public class BeanUtils {
       copyBeanProperties(original, newInstance, copyHidden);
       return newInstance;
     } catch (Exception e) {
-      e.printStackTrace();
+      LOGGER.error("Could not copy the properties of {}", original.getClass().getName(), e);
       return null;
     }
   }
@@ -89,7 +93,7 @@ public class BeanUtils {
       copyBeanProperties(original, target, copyHidden);
       return target;
     } catch (Exception e) {
-      e.printStackTrace();
+      LOGGER.error("Could not copy the properties of {}", original.getClass().getName(), e);
       return null;
     }
   }
