@@ -41,8 +41,8 @@ subprojects {
 
     dependencies {
         testImplementation "junit:junit:${junitVersion}"
+        // The API only: the application using the editor chooses where its log goes.
         implementation "org.slf4j:slf4j-api:${orgSlf4jVersion}"
-        implementation 'org.slf4j:slf4j-simple:2.0.11'
         testImplementation "org.testfx:openjfx-monocle:${openjfxMonocleVersion}"
     }
 
